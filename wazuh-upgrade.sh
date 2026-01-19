@@ -363,12 +363,12 @@ upgrade_filebeat() {
     print_step "11" "15" "Upgrading Filebeat and Wazuh module..."
     
     # Download Wazuh module
-    curl -s https://packages.wazuh.com/4.x/filebeat/wazuh-filebeat-0.4.tar.gz | \
+    curl -s https://packages.wazuh.com/4.x/filebeat/wazuh-filebeat-0.5.tar.gz | \
         tar -xvz -C /usr/share/filebeat/module &>> "$LOG_FILE"
     
     # Download alerts template
     curl -so /etc/filebeat/wazuh-template.json \
-        https://raw.githubusercontent.com/wazuh/wazuh/v4.14.1/extensions/elasticsearch/7.x/wazuh-template.json
+        https://raw.githubusercontent.com/wazuh/wazuh/v4.14.2/extensions/elasticsearch/7.x/wazuh-template.json
     chmod go+r /etc/filebeat/wazuh-template.json
     
     # Upgrade Filebeat
